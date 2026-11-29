@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crave Society | Fall Drops</title>
+<title>Crave Society | Christmas Drops</title>
 <meta name="description" content="Small-batch cookies, preorder weekly. Local pickup and delivery in Arlington, TX.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Crave Society">
-<meta property="og:title" content="Crave Society | Fall Drops">
+<meta property="og:title" content="Crave Society | Christmas Drops">
 <meta property="og:description" content="Small-batch cookies, preorder weekly. Local pickup and delivery in Arlington, TX.">
 <meta property="og:url" content="https://cravesociety.netlify.app/">
-<meta property="og:image" content="https://cravesociety.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://cravesociety.netlify.app/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Crave Society chocolate chip cookie with the Fall Drops announcement">
+<meta property="og:image:alt" content="Crave Society chocolate chip cookie with the Christmas Drops announcement">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cravesociety.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://cravesociety.netlify.app/og-image.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -44,12 +44,19 @@ const DROP = {
   // "open" or "closed" = override the schedule this week.
   orders:       "auto",
 
-  // Which flavors are in THIS week's drop.
-  // Move names between the two lists. Nothing else to change.
+  // Christmas rotation. Each week switches on its own at Sunday 12 AM (Central).
+  // The date is the Sunday that week's orders open. Edit a list to swap flavors.
+  rotation: {
+    "2026-11-29": ["Signature Chocolate Chip", "Peppermint White Chocolate Chip", "Sugar Cookie"],
+    "2026-12-06": ["Peppermint White Chocolate Chip", "Snickerdoodle", "Peanut Butter"],
+    "2026-12-13": ["Signature Chocolate Chip", "Peppermint White Chocolate Chip", "Sugar Cookie"]
+  },
+
+  // Used for any week not listed in the rotation above.
   baking: [
     "Signature Chocolate Chip",
-    "Maple Pecan",
-    "S'mores"
+    "Peppermint White Chocolate Chip",
+    "Sugar Cookie"
   ],
 
   // Set to true when you sell out. Flips the banner and button.
@@ -84,7 +91,20 @@ const DROP = {
   .wrap{max-width:760px;margin:0 auto;padding:0 clamp(20px,5vw,32px)}
   .label{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
 
-  header{padding:clamp(40px,9vw,76px) 0 clamp(32px,6vw,48px);text-align:center}
+  header{position:relative;padding:clamp(64px,12vw,96px) 0 clamp(32px,6vw,48px);text-align:center}
+
+  /* ── Christmas lights ── */
+  .lights{position:absolute;top:0;left:0;right:0;height:56px;overflow:hidden;pointer-events:none;
+    display:flex;justify-content:center;white-space:nowrap;margin:0;padding:0;list-style:none}
+  .lights li{position:relative;flex:0 0 auto;width:12px;height:22px;margin:22px 15px 0;
+    border-radius:50% 50% 50% 50% / 38% 38% 62% 62%;background:var(--c);
+    box-shadow:0 4px 18px 3px var(--g);animation:glow 2.4s ease-in-out infinite;animation-delay:var(--d)}
+  .lights li::before{content:'';position:absolute;top:-6px;left:2px;width:8px;height:7px;border-radius:2px;background:#4A3A2C}
+  .lights li::after{content:'';position:absolute;top:-14px;left:7px;width:42px;height:14px;
+    border-bottom:2px solid #4A3A2C;border-radius:50%}
+  .lights li:last-child::after{display:none}
+  @keyframes glow{0%,100%{opacity:1;box-shadow:0 4px 18px 3px var(--g)}50%{opacity:.4;box-shadow:0 2px 6px 0 var(--g)}}
+  @media(prefers-reduced-motion:reduce){.lights li{animation:none}}
   .seal{width:96px;height:96px;margin:0 auto 26px;display:block}
   h1{
     font-family:var(--display);font-weight:400;
@@ -312,6 +332,7 @@ const DROP = {
 <body>
 
 <header>
+  <ul class="lights" id="lights" aria-hidden="true"></ul>
   <div class="wrap">
     <svg class="seal" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crave Society seal">
       <circle cx="90" cy="90" r="72" fill="none" stroke="#C9963F" stroke-width="1.6"/>
@@ -376,14 +397,14 @@ const DROP = {
       </div>
     </div>
 
-    <div class="flavor has-photo" data-flavor="Pumpkin White Chocolate Chip">
+    <div class="flavor has-photo" data-flavor="Peppermint White Chocolate Chip">
       <div class="fphoto soon" aria-hidden="true">CS</div>
       <div class="ftext">
         <div class="top">
-          <h3>Pumpkin White Chocolate Chip</h3>
+          <h3>Peppermint White Chocolate Chip</h3>
           <span class="badge">This week</span>
         </div>
-        <p>Pumpkin spice and creamy white chocolate, baked soft and chewy rather than cakey. Only here through the season.</p>
+        <p>Creamy white chocolate and crushed candy cane in a soft, buttery cookie. Cool, sweet, and only here through Christmas.</p>
         <div class="allergens">Wheat · Milk · Eggs · Soy</div>
       </div>
     </div>
@@ -400,27 +421,27 @@ const DROP = {
       </div>
     </div>
 
-    <div class="flavor has-photo" data-flavor="Maple Pecan">
-      <picture class="fphoto"><source srcset="maple-pecan.webp" type="image/webp"><img src="maple-pecan.jpg" alt="Maple Pecan cookie" loading="lazy" width="800" height="800"></picture>
+    <div class="flavor has-photo" data-flavor="Sugar Cookie">
+      <div class="fphoto soon" aria-hidden="true">CS</div>
       <div class="ftext">
         <div class="top">
-          <h3>Maple Pecan</h3>
+          <h3>Sugar Cookie</h3>
           <span class="badge">This week</span>
         </div>
-        <p>Browned butter and real maple syrup with toasted pecans. Chewy through the center, caramel depth at the edge.</p>
-        <div class="allergens">Wheat · Milk · Eggs · Pecans</div>
+        <p>Soft and thick with real butter and vanilla, finished with a sugar-crisp edge. The one that tastes like Christmas morning.</p>
+        <div class="allergens">Wheat · Milk · Eggs</div>
       </div>
     </div>
 
-    <div class="flavor has-photo" data-flavor="S'mores">
-      <picture class="fphoto"><source srcset="smores.webp" type="image/webp"><img src="smores.jpg" alt="S'mores cookie" loading="lazy" width="800" height="800"></picture>
+    <div class="flavor has-photo" data-flavor="Peanut Butter">
+      <div class="fphoto soon" aria-hidden="true">CS</div>
       <div class="ftext">
         <div class="top">
-          <h3>S'mores</h3>
+          <h3>Peanut Butter</h3>
           <span class="badge">This week</span>
         </div>
-        <p>Graham cookie base, melted chocolate, toasted marshmallow on top. No campfire required.</p>
-        <div class="allergens">Wheat · Milk · Eggs · Soy</div>
+        <p>Rich and nutty with a soft, chewy center and a lightly crisp edge. Simple, classic, and dangerously easy to finish.</p>
+        <div class="allergens">Wheat · Milk · Eggs · Peanuts</div>
       </div>
     </div>
   </section>
@@ -615,7 +636,7 @@ const DROP = {
       <li><b>Prepayment required</b> to hold your spot.</li>
       <li><b>Delivery is local only.</b> We deliver within 10 miles of Arlington and don't ship. Someone needs to be available to receive the order.</li>
       <li><b>The pickup window is firm.</b> Orders not collected within the window are forfeited and can't be refunded or rescheduled.</li>
-      <li><b>No substitutions or custom flavors</b> during the fall season.</li>
+      <li><b>No substitutions or custom flavors</b> during the holiday season.</li>
       <li><b>Warm them up.</b> Ten seconds in the microwave and they taste like they just came off the sheet.</li>
     </ul>
 
@@ -634,6 +655,30 @@ const DROP = {
 
 <script>
 (function () {
+  // String of Christmas lights across the top
+  (function () {
+    var ul = document.getElementById('lights');
+    var colors = [['#E2463F','rgba(226,70,63,.75)'],['#E9B949','rgba(233,185,73,.8)'],['#3FA65C','rgba(63,166,92,.7)'],['#F7EFE2','rgba(247,239,226,.75)']];
+    var n = Math.ceil(window.innerWidth / 42) + 2;
+    for (var i = 0; i < n; i++) {
+      var li = document.createElement('li'), c = colors[i % colors.length];
+      li.style.setProperty('--c', c[0]);
+      li.style.setProperty('--g', c[1]);
+      li.style.setProperty('--d', (-(i * 0.7) % 2.4).toFixed(2) + 's');
+      ul.appendChild(li);
+    }
+  })();
+
+  // Pick this week's flavors from the rotation (week starts Sunday, Central time)
+  if (DROP.rotation) {
+    var cp = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', year: 'numeric', month: 'numeric', day: 'numeric' })
+      .formatToParts(new Date()).forEach(function (p) { cp[p.type] = p.value; });
+    var dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(cp.weekday);
+    var sun = new Date(Date.UTC(+cp.year, +cp.month - 1, +cp.day - dow)).toISOString().slice(0, 10);
+    if (DROP.rotation[sun]) DROP.baking = DROP.rotation[sun];
+  }
+
   // Fill every [data-fill] element from the DROP settings above
   document.querySelectorAll('[data-fill]').forEach(function (el) {
     var key = el.getAttribute('data-fill');
