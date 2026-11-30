@@ -478,7 +478,16 @@ const DROP = {
       </div>
 
       <div class="platter">
-        <picture><source srcset="party-platter.webp" type="image/webp"><img src="party-platter.jpg" alt="Party platter of chocolate chip, sugar and snickerdoodle cookies on a gold tray" loading="lazy" width="1400" height="1400"></picture>
+        <picture><source srcset="holiday-tin.webp" type="image/webp"><img src="holiday-tin.jpg" alt="Holiday gift tin of sprinkle sugar cookies tied with a gold ribbon and a Merry Christmas tag" loading="lazy" width="1400" height="1400"></picture>
+        <div class="pbody">
+          <div class="ptop"><h3>Holiday Gift Tin</h3><div class="amt">+$6</div></div>
+          <p>Any half dozen or dozen, packed in a holiday tin with a gold ribbon and a Merry Christmas tag. Ready to hand over, no wrapping needed. Choose it when you build your box.</p>
+          <div class="pnote">Half dozen or dozen · Limited tins each week · Add a gift note in your order</div>
+        </div>
+      </div>
+
+      <div class="platter">
+        <picture><source srcset="party-platter.webp" type="image/webp"><img src="party-platter.jpg" alt="Party platter of snickerdoodle, chocolate chip and peppermint white chocolate chip cookies on a red tray" loading="lazy" width="1400" height="1400"></picture>
         <div class="pbody">
           <div class="ptop"><h3>Party Platter</h3><div class="amt">$68</div></div>
           <p>Three dozen cookies, mixed from this week's flavors and arranged on a tray, ready to set out. Made for showers, office treats and game day.</p>
@@ -803,6 +812,8 @@ const DROP = {
   ];
   var MIXED = 'Mixed';
   var MIX_FEE = 2;
+  var TIN_FEE = 6;
+  function tinOk(b) { return b.size === 'half' || b.size === 'dozen'; }
   var boxes = [];
   var ful = 'Pickup';
   var zone = { name: 'Within 5 miles', fee: 5 };
@@ -813,13 +824,13 @@ const DROP = {
   function money(n) { return '$' + n; }
   function boxPrice(b) {
     var s = sizeOf(b.size);
-    var each = s.price + (b.flavor === MIXED && s.id !== 'platter' ? MIX_FEE : 0);
+    var each = s.price + (b.flavor === MIXED && s.id !== 'platter' ? MIX_FEE : 0) + (b.tin && tinOk(b) ? TIN_FEE : 0);
     return each * b.qty;
   }
   function boxLabel(b) {
     var s = sizeOf(b.size);
     var f = s.id === 'platter' ? 'Mixed tray' : (b.flavor === MIXED ? 'Mixed box' : b.flavor);
-    return b.qty + ' × ' + s.name + ', ' + f;
+    return b.qty + ' × ' + s.name + ', ' + f + (b.tin && tinOk(b) ? ', holiday tin' : '');
   }
 
   function chip(text, small, pressed, attrs) {
@@ -878,6 +889,22 @@ const DROP = {
           var mn = document.createElement('div'); mn.className = 'bnote';
           mn.textContent = "An even mix of this week's flavors. Want a different split? Tell me in the notes.";
           card.appendChild(mn);
+        }
+        if (tinOk(b)) {
+          var l3 = document.createElement('div'); l3.className = 'olabel'; l3.textContent = 'Packaging';
+          card.appendChild(l3);
+          var pk = document.createElement('div'); pk.className = 'chips';
+          var std = chip('Standard box', '', !b.tin);
+          std.onclick = function () { b.tin = false; renderBoxes(); };
+          var tin = chip('Holiday gift tin', '+$' + TIN_FEE, !!b.tin);
+          tin.onclick = function () { b.tin = true; renderBoxes(); };
+          pk.appendChild(std); pk.appendChild(tin);
+          card.appendChild(pk);
+          if (b.tin) {
+            var tn = document.createElement('div'); tn.className = 'bnote';
+            tn.textContent = 'Gold ribbon and a Merry Christmas tag included. Want a name or message on the tag? Add it in the notes.';
+            card.appendChild(tn);
+          }
         }
       } else {
         var pn = document.createElement('div'); pn.className = 'bnote';
