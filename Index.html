@@ -398,7 +398,7 @@ const DROP = {
     </div>
 
     <div class="flavor has-photo" data-flavor="Peppermint White Chocolate Chip">
-      <div class="fphoto soon" aria-hidden="true">CS</div>
+      <picture class="fphoto"><source srcset="peppermint.webp" type="image/webp"><img src="peppermint.jpg" alt="Peppermint White Chocolate Chip cookie" loading="lazy" width="800" height="800"></picture>
       <div class="ftext">
         <div class="top">
           <h3>Peppermint White Chocolate Chip</h3>
@@ -422,25 +422,25 @@ const DROP = {
     </div>
 
     <div class="flavor has-photo" data-flavor="Sugar Cookie">
-      <div class="fphoto soon" aria-hidden="true">CS</div>
+      <picture class="fphoto"><source srcset="sugar-cookie.webp" type="image/webp"><img src="sugar-cookie.jpg" alt="Sugar Cookie cookie" loading="lazy" width="800" height="800"></picture>
       <div class="ftext">
         <div class="top">
           <h3>Sugar Cookie</h3>
           <span class="badge">This week</span>
         </div>
-        <p>Soft and thick with real butter and vanilla, finished with a sugar-crisp edge. The one that tastes like Christmas morning.</p>
+        <p>Soft and thick with real butter and vanilla, rolled in red, green and white sprinkles. Want them plain? Just say so in your order notes.</p>
         <div class="allergens">Wheat · Milk · Eggs</div>
       </div>
     </div>
 
     <div class="flavor has-photo" data-flavor="Peanut Butter">
-      <div class="fphoto soon" aria-hidden="true">CS</div>
+      <picture class="fphoto"><source srcset="peanut-butter.webp" type="image/webp"><img src="peanut-butter.jpg" alt="Peanut Butter cookie" loading="lazy" width="800" height="800"></picture>
       <div class="ftext">
         <div class="top">
           <h3>Peanut Butter</h3>
           <span class="badge">This week</span>
         </div>
-        <p>Rich and nutty with a soft, chewy center and a lightly crisp edge. Simple, classic, and dangerously easy to finish.</p>
+        <p>Rich and nutty with a soft, chewy center and the classic fork crosshatch on top. Simple, nostalgic, and dangerously easy to finish.</p>
         <div class="allergens">Wheat · Milk · Eggs · Peanuts</div>
       </div>
     </div>
@@ -589,7 +589,7 @@ const DROP = {
             <button type="button" class="chip" data-pay="Other" aria-pressed="false">Apple Pay, Zelle, or cash</button>
           </div>
           <div class="bnote" id="payHint" hidden>Tell me which one in the notes and I'll text you to confirm. Cash needs my OK before pickup.</div>
-          <label class="field"><span id="notesLabel">Notes (optional)</span><textarea name="notes" placeholder="How you'd like a mixed box split, gift notes, anything I should know"></textarea></label>
+          <label class="field"><span id="notesLabel">Notes (optional)</span><textarea name="notes" placeholder="Plain sugar cookies (no sprinkles), how to split a mixed box, gift notes, anything I should know"></textarea></label>
           <label class="check"><input type="checkbox" name="allergen_ack" value="yes" required> I've read the allergen information below. Cookies are made in a home kitchen that also handles wheat, milk, eggs, soy, tree nuts, and peanuts.</label>
         </div>
 
